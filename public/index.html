@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Server</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.5rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      margin-bottom: 1rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+    p { margin: 0 0 1.25rem; color: #94a3b8; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 0.55rem 1rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.92rem;
+    }
+    .label { color: #94a3b8; }
+    .value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #38bdf8;
+      word-break: break-all;
+    }
+    .hint {
+      margin-top: 1.15rem;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+    code {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span> Server Online</div>
+    <h1>Local Server is Running</h1>
+    <p>Accessible from devices connected to the same Wi-Fi/LAN network.</p>
+    <div class="grid">
+      <div class="label">URL</div><div class="value" id="url">Loading...</div>
+      <div class="label">IP Address</div><div class="value" id="ip">...</div>
+      <div class="label">Port</div><div class="value" id="port">...</div>
+      <div class="label">Host</div><div class="value" id="hostname">...</div>
+      <div class="label">Uptime</div><div class="value" id="uptime">...</div>
+    </div>
+    <p class="hint">Drop HTML, CSS, JS, images, or any files into the <code>public</code> folder to serve them immediately.</p>
+  </main>
+  <script>
+    async function refresh() {
+      try {
+        const res = await fetch('/api/status', { cache: 'no-store' });
+        const data = await res.json();
+        document.getElementById('url').textContent = data.url;
+        document.getElementById('ip').textContent = data.ip;
+        document.getElementById('port').textContent = data.port;
+        document.getElementById('hostname').textContent = data.hostname;
+        document.getElementById('uptime').textContent = data.uptime + 's';
+      } catch {
+        document.getElementById('url').textContent = window.location.origin + '/';
+      }
+    }
+    refresh();
+    setInterval(refresh, 5000);
+  </script>
+</body>
+</html>
